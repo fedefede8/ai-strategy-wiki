@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Strategy — Views on Companies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --p0:  #f0f2f5;
+      --p1:  #e4e8ed;
+      --p2:  #d8dde5;
+      --p3:  #c8cfd9;
+      --p4:  #b8c2ce;
+      --d0:  #1a2233;
+      --d1:  #202a3e;
+      --d2:  #273347;
+      --d3:  #2e3c52;
+      --d4:  #3a4d66;
+      --ink:  #1a2233;
+      --ink2: #3a4a60;
+      --ink3: #6a7a90;
+      --rule: #b0bac8;
+      --blue:    #4a7fa5;
+      --blue-lt: #6499bd;
+      --blue-bg: rgba(74,127,165,0.1);
+      --h1: #4caf7d; --h2: #8bc34a; --h3: #f0a500; --h4: #e07040; --h5: #c94040;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #8a9aaa;
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 28px auto;
+      background: var(--p0);
+      box-shadow: 3px 3px 0 #6a7a8a, 6px 6px 0 #5a6a7a, 10px 10px 28px rgba(0,0,0,0.35);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--d0);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--d1);
+    }
+    .navbar .site-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--d4);
+      margin-right: 16px;
+    }
+    .nav-pill {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      color: var(--d4);
+      background: var(--d1);
+      border: 1px solid var(--d2);
+      border-radius: 6px;
+      padding: 5px 14px;
+      text-decoration: none;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: #b8c8d8; background: var(--d2); }
+    .nav-pill.active { color: #e8f0f8; background: var(--d3); border-color: var(--blue); }
+
+    /* HERO */
+    .hero { background: var(--p1); border-bottom: 4px solid var(--ink); }
+    .hero-inner { display: grid; grid-template-columns: 1fr 200px; }
+    .hero-text { padding: 32px 32px 28px; }
+    .hero-text .kicker {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-text .kicker::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--blue);
+      display: inline-block;
+    }
+    .hero-text h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero-text .deck {
+      font-family: 'PT Serif', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink2);
+      max-width: 420px;
+      line-height: 1.6;
+      border-left: 3px solid var(--blue);
+      padding-left: 12px;
+    }
+    .hero-meta {
+      background: var(--d0);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: center;
+    }
+    .meta-stat .label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--d4);
+      margin-bottom: 2px;
+    }
+    .meta-stat .value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #c8d8e8;
+      line-height: 1;
+    }
+    .meta-stat .value.blue { color: var(--blue-lt); }
+
+    /* SECTION DIVIDER */
+    .sec-div {
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      height: 30px;
+    }
+    .sec-div .arrow {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-div .lbl {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8898a8;
+      padding: 0 16px;
+    }
+    .sec-div .sub-lbl {
+      margin-left: auto;
+      font-size: 10px;
+      color: var(--d4);
+      letter-spacing: 0.08em;
+      padding-right: 16px;
+    }
+
+    /* COMPANIES */
+    .companies-dark {
+      background: var(--d0);
+      padding: 20px 24px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 20px;
+    }
+
+    .ftab {
+      font-size: 11px;
+      color: var(--d4);
+      background: var(--d1);
+      border: 1px solid var(--d2);
+      border-radius: 6px;
+      padding: 5px 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      user-select: none;
+    }
+    .ftab.on { color: #e8f0f8; background: var(--d3); border-color: var(--blue); }
+    .ftab:hover:not(.on) { color: #98b0c8; background: var(--d2); }
+
+    .dash-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--d4);
+      margin-bottom: 12px;
+    }
+
+    .co-row {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--d1);
+    }
+    .co-row:last-child { border-bottom: none; }
+
+    .co-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+    }
+
+    .co-name { font-size: 14px; font-weight: 400; color: #c8d8e8; }
+
+    .co-tier {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pixel-bar { display: flex; gap: 2px; margin-bottom: 6px; }
+
+    .px { width: 10px; height: 10px; border-radius: 1px; flex-shrink: 0; }
+    .px.filled-1 { background: var(--h1); }
+    .px.filled-2 { background: var(--h2); }
+    .px.filled-3 { background: var(--h3); }
+    .px.filled-4 { background: var(--h4); }
+    .px.filled-5 { background: var(--h5); }
+    .px.empty    { background: var(--d2); border: 1px solid var(--d3); }
+
+    .co-desc { font-size: 11.5px; color: var(--ink3); line-height: 1.55; }
+
+    .tier-group { margin-bottom: 24px; }
+    .tier-group:last-child { margin-bottom: 0; }
+
+    .tier-heading {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--d3);
+      padding-bottom: 6px;
+      margin-bottom: 6px;
+      border-bottom: 1px solid var(--d1);
+    }
+
+    .c1 { color: var(--h1); }
+    .c2 { color: var(--h2); }
+    .c3 { color: var(--h3); }
+    .c4 { color: var(--h4); }
+    .c5 { color: var(--h5); }
+
+    /* FOOTER */
+    .footer {
+      background: var(--d0);
+      padding: 14px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer .ft-title {
+      font-family: 'Oswald', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #c8d8e8;
+    }
+    .footer .ft-meta {
+      font-size: 10px;
+      color: var(--d4);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    @media (max-width: 700px) {
+      .hero-inner { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 42px; }
+      .hero-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="navbar">
+    <span class="site-label">AI Strategy</span>
+    <a class="nav-pill" href="index.html">← Wiki</a>
+    <a class="nav-pill" href="frameworks.html">Frameworks</a>
+    <a class="nav-pill active" href="companies.html">Companies</a>
+    <a class="nav-pill" href="pyramid.html">Diagram ↗</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="kicker">Company Outlooks</div>
+        <h1>Views on<br>Companies</h1>
+        <p class="deck">Relative conviction on who wins, who survives, and who is in trouble — across the AI era. Pixel bar = conviction strength.</p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-stat">
+          <div class="label">Companies Tracked</div>
+          <div class="value">13</div>
+        </div>
+        <div class="meta-stat">
+          <div class="label">Last Updated</div>
+          <div class="value blue" style="font-size:15px;">May 11, 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-div">
+    <div class="arrow">&#9658;</div>
+    <div class="lbl">Views on Companies</div>
+    <div class="sub-lbl">Pixel bar = relative conviction</div>
+  </div>
+
+  <div class="companies-dark">
+    <div class="dash-label">COMPANIES — OUTLOOK</div>
+
+    <div class="filter-tabs">
+      <div class="ftab on" data-filter="all">All</div>
+      <div class="ftab" data-filter="win">Clear Winners</div>
+      <div class="ftab" data-filter="likely">Likely Winners</div>
+      <div class="ftab" data-filter="survive">Survivors</div>
+      <div class="ftab" data-filter="trouble">In Trouble</div>
+    </div>
+
+    <div class="tier-group" data-tier="win">
+      <div class="tier-heading">Clear Winners</div>
+      <div class="co-row" data-tier="win">
+        <div class="co-row-top"><span class="co-name">TSMC</span><span class="co-tier c1">Winner</span></div>
+        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">The most important company in the world that nobody watches closely enough. Every AI dollar flows through TSMC fabs. Conservative capacity expansion is rational — 99.9% fixed costs, no competitive pressure to overbuild. Chip shortage ~2029 is near-certain. Nvidia has surpassed Apple as TSMC's largest customer.</div>
+      </div>
+      <div class="co-row" data-tier="win">
+        <div class="co-row-top"><span class="co-name">Nvidia</span><span class="co-tier c1">Winner</span></div>
+        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">"Hotel California" lock-in. Three simultaneous architectures — GPUs, Groq LPUs, Vera CPUs — leave no competitive openings. CPU:GPU ratio shifting from 1:8 toward parity as agents drive orchestration demand. Customers cannot easily exit the ecosystem. Dominance is clearest in training and answer inference; agentic inference may favor different architectures over time.</div>
+      </div>
+      <div class="co-row" data-tier="win">
+        <div class="co-row-top"><span class="co-name">Google</span><span class="co-tier c1">Winner</span></div>
+        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Ad flywheel supercharged by LLMs three ways: better query understanding increases ad relevance; long/complex and non-English queries increase inventory; Gemini data improves targeting across all surfaces. $403B revenue, $132B profit in 2025. Cloud grew 48% with 30% margins.</div>
+      </div>
+      <div class="co-row" data-tier="win">
+        <div class="co-row-top"><span class="co-name">Meta</span><span class="co-tier c1">Winner</span></div>
+        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">GEM transformer model drove +24% ad revenue growth. Zuckerberg: "The largest and most successful agent in the world today is Facebook advertising." Meta's ad model is underrated and its execution has been the strongest among Big Tech in the AI era.</div>
+      </div>
+    </div>
+
+    <div class="tier-group" data-tier="likely">
+      <div class="tier-heading">Likely Winners</div>
+      <div class="co-row" data-tier="likely">
+        <div class="co-row-top"><span class="co-name">Amazon</span><span class="co-tier c2">Likely</span></div>
+        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Trainium strategy is a commodity compute play — lower cost structure wins in commodity markets. Ad business at $21B/quarter, +22% YoY. More cautious here: CapEx exceeds projected operating cash flow. At risk if AI agents demote Amazon from aggregator to aggregated.</div>
+      </div>
+      <div class="co-row" data-tier="likely">
+        <div class="co-row-top"><span class="co-name">Apple</span><span class="co-tier c2">Likely</span></div>
+        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Hardware execution world-class. TSMC supply constraints are the binding limit — Cook cited this three times on one earnings call. John Ternus as CEO signals hardware-defined future. China sales driven by industrial design, not iOS stickiness.</div>
+      </div>
+      <div class="co-row" data-tier="likely">
+        <div class="co-row-top"><span class="co-name">Shopify</span><span class="co-tier c2">Likely</span></div>
+        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Trillions of data points from billions of transactions. Orders from AI search up 15x since Jan 2026. Physical-world interaction and pre-existing payment rails are competitive advantages. Holds over 14% of US e-commerce.</div>
+      </div>
+      <div class="co-row" data-tier="likely">
+        <div class="co-row-top"><span class="co-name">Netflix</span><span class="co-tier c2">Likely</span></div>
+        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Disciplined capital allocation — walked away from Paramount/WBD at the right price. Netflix stock jumped on news they lost the deal. Netflix will likely eventually acquire both Paramount and WBD, possibly simultaneously, within the decade.</div>
+      </div>
+      <div class="co-row" data-tier="likely">
+        <div class="co-row-top"><span class="co-name">Spotify</span><span class="co-tier c2">Likely</span></div>
+        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Already has the right business model (subscription + ads). AI improves recommendations. Building a unique language-to-music dataset. 751M MAUs, 290M premium subscribers. 90M have used Interactive DJ.</div>
+      </div>
+    </div>
+
+    <div class="tier-group" data-tier="survive">
+      <div class="tier-heading">Survivors, Not Growers</div>
+      <div class="co-row" data-tier="survive">
+        <div class="co-row-top"><span class="co-name">Microsoft</span><span class="co-tier c3">Survivor</span></div>
+        <div class="pixel-bar"><div class="px filled-3"></div><div class="px filled-3"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">AI is sustaining for its dominant enterprise position. "Joe managing the tire shop doesn't care about best of breed." But Azure missed numbers, Xbox likely exits first-party hardware, and growth may plateau well below prior expectations.</div>
+      </div>
+      <div class="co-row" data-tier="survive">
+        <div class="co-row-top"><span class="co-name">Traditional SaaS</span><span class="co-tier c3">Survivor</span></div>
+        <div class="pixel-bar"><div class="px filled-3"></div><div class="px filled-3"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Growth threatened even if survival is not. Seat-based pricing faces headwinds. Shift from "growth company" to "stable company" valuation is a massive haircut. Potential PE opportunity: buy at low multiples, fix cost structure, run as cash generators.</div>
+      </div>
+    </div>
+
+    <div class="tier-group" data-tier="trouble">
+      <div class="tier-heading">In Trouble</div>
+      <div class="co-row" data-tier="trouble">
+        <div class="co-row-top"><span class="co-name">OpenAI</span><span class="co-tier c5">Trouble</span></div>
+        <div class="pixel-bar"><div class="px filled-5"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">800M users who are weekly-active, not daily-active, with "very, very shallow usage." Benedict Evans' framing: a "cargo cult" — copying Meta's playbook without understanding why it worked. Initial ad product (banner ads in conversation) is wrong. Needs product-market fit in 2026 or faces commoditization.</div>
+      </div>
+      <div class="co-row" data-tier="trouble">
+        <div class="co-row-top"><span class="co-name">Intel</span><span class="co-tier c5">Trouble</span></div>
+        <div class="pixel-bar"><div class="px filled-5"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Shut down CPU lines at the wrong time — just as agentic workloads are driving CPU demand back up alongside GPU demand. This is a major strategic error with lasting consequences.</div>
+      </div>
+      <div class="co-row" data-tier="trouble">
+        <div class="co-row-top"><span class="co-name">Console Platforms</span><span class="co-tier c5">Trouble</span></div>
+        <div class="pixel-bar"><div class="px filled-5"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
+        <div class="co-desc">Charging for multiplayer and raising prices are stunting their own network effects. Roblox is eating their lunch by being free and open. Memory crisis is delaying PS6 (possibly to 2028–2029) and raising hardware costs across the board.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <div class="ft-title">AI Strategy Gazette</div>
+    <div class="ft-meta">
+      Living document · Updated as new articles publish<br>
+      Last updated May 11, 2026
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.querySelectorAll('.ftab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.ftab').forEach(t => t.classList.remove('on'));
+      tab.classList.add('on');
+      const f = tab.dataset.filter;
+      document.querySelectorAll('.tier-group').forEach(g => {
+        g.style.display = (f === 'all' || g.dataset.tier === f) ? '' : 'none';
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

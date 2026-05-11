@@ -667,12 +667,11 @@
   <nav class="navbar">
     <span class="site-label">AI Strategy</span>
     <a class="nav-pill active" href="#thesis">Thesis</a>
-    <a class="nav-pill" href="#frameworks">Frameworks</a>
-    <a class="nav-pill" href="#companies">Companies</a>
     <a class="nav-pill" href="#infra">Infrastructure</a>
     <a class="nav-pill" href="#predictions">Predictions</a>
     <a class="nav-pill" href="#counterpoints">Counterpoints</a>
-    <a class="nav-pill" href="frameworks.html" style="margin-left:auto;">Frameworks ↗</a>
+    <a class="nav-pill" href="companies.html" style="margin-left:auto;">Companies ↗</a>
+    <a class="nav-pill" href="frameworks.html">Frameworks ↗</a>
     <a class="nav-pill" href="pyramid.html" style="border-color:var(--blue)">Diagram ↗</a>
   </nav>
 
@@ -729,104 +728,7 @@
   <div class="sec-div" id="companies">
     <div class="arrow">&#9658;</div>
     <div class="lbl">Views on Companies</div>
-    <div class="sub-lbl">Pixel bar = relative conviction</div>
-  </div>
-  <div class="companies-dark">
-    <div class="dash-label">COMPANIES — OUTLOOK</div>
-
-    <div class="filter-tabs">
-      <div class="ftab on" data-filter="all">All</div>
-      <div class="ftab" data-filter="win">Clear Winners</div>
-      <div class="ftab" data-filter="likely">Likely Winners</div>
-      <div class="ftab" data-filter="survive">Survivors</div>
-      <div class="ftab" data-filter="trouble">In Trouble</div>
-    </div>
-
-    <div class="tier-group" data-tier="win">
-      <div class="tier-heading">Clear Winners</div>
-      <div class="co-row" data-tier="win">
-        <div class="co-row-top"><span class="co-name">TSMC</span><span class="co-tier c1">Winner</span></div>
-        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">The most important company in the world that nobody watches closely enough. Every AI dollar flows through TSMC fabs. Conservative capacity expansion is rational — 99.9% fixed costs, no competitive pressure to overbuild. Chip shortage ~2029 is near-certain. Nvidia has surpassed Apple as TSMC's largest customer.</div>
-      </div>
-      <div class="co-row" data-tier="win">
-        <div class="co-row-top"><span class="co-name">Nvidia</span><span class="co-tier c1">Winner</span></div>
-        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">"Hotel California" lock-in. Three simultaneous architectures — GPUs, Groq LPUs, Vera CPUs — leave no competitive openings. CPU:GPU ratio shifting from 1:8 toward parity as agents drive orchestration demand. Customers cannot easily exit the ecosystem.</div>
-      </div>
-      <div class="co-row" data-tier="win">
-        <div class="co-row-top"><span class="co-name">Google</span><span class="co-tier c1">Winner</span></div>
-        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Ad flywheel supercharged by LLMs three ways: better query understanding increases ad relevance; long/complex and non-English queries increase inventory; Gemini data improves targeting across all surfaces. $403B revenue, $132B profit in 2025. Cloud grew 48% with 30% margins.</div>
-      </div>
-      <div class="co-row" data-tier="win">
-        <div class="co-row-top"><span class="co-name">Meta</span><span class="co-tier c1">Winner</span></div>
-        <div class="pixel-bar"><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px filled-1"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">GEM transformer model drove +24% ad revenue growth. Zuckerberg: "The largest and most successful agent in the world today is Facebook advertising." Meta's ad model is underrated and its execution has been the strongest among Big Tech in the AI era.</div>
-      </div>
-    </div>
-
-    <div class="tier-group" data-tier="likely">
-      <div class="tier-heading">Likely Winners</div>
-      <div class="co-row" data-tier="likely">
-        <div class="co-row-top"><span class="co-name">Amazon</span><span class="co-tier c2">Likely</span></div>
-        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Trainium strategy is a commodity compute play — lower cost structure wins in commodity markets. Ad business at $21B/quarter, +22% YoY. More cautious here: CapEx exceeds projected operating cash flow. At risk if AI agents demote Amazon from aggregator to aggregated.</div>
-      </div>
-      <div class="co-row" data-tier="likely">
-        <div class="co-row-top"><span class="co-name">Apple</span><span class="co-tier c2">Likely</span></div>
-        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Hardware execution world-class. TSMC supply constraints are the binding limit — Cook cited this three times on one earnings call. John Ternus as CEO signals hardware-defined future. China sales driven by industrial design, not iOS stickiness.</div>
-      </div>
-      <div class="co-row" data-tier="likely">
-        <div class="co-row-top"><span class="co-name">Shopify</span><span class="co-tier c2">Likely</span></div>
-        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Trillions of data points from billions of transactions. Orders from AI search up 15x since Jan 2026. Physical-world interaction and pre-existing payment rails are competitive advantages. Holds over 14% of US e-commerce.</div>
-      </div>
-      <div class="co-row" data-tier="likely">
-        <div class="co-row-top"><span class="co-name">Netflix</span><span class="co-tier c2">Likely</span></div>
-        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Disciplined capital allocation — walked away from Paramount/WBD at the right price. Netflix stock jumped on news they lost the deal. Netflix will likely eventually acquire both Paramount and WBD, possibly simultaneously, within the decade.</div>
-      </div>
-      <div class="co-row" data-tier="likely">
-        <div class="co-row-top"><span class="co-name">Spotify</span><span class="co-tier c2">Likely</span></div>
-        <div class="pixel-bar"><div class="px filled-2"></div><div class="px filled-2"></div><div class="px filled-2"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Already has the right business model (subscription + ads). AI improves recommendations. Building a unique language-to-music dataset. 751M MAUs, 290M premium subscribers. 90M have used Interactive DJ.</div>
-      </div>
-    </div>
-
-    <div class="tier-group" data-tier="survive">
-      <div class="tier-heading">Survivors, Not Growers</div>
-      <div class="co-row" data-tier="survive">
-        <div class="co-row-top"><span class="co-name">Microsoft</span><span class="co-tier c3">Survivor</span></div>
-        <div class="pixel-bar"><div class="px filled-3"></div><div class="px filled-3"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">AI is sustaining for its dominant enterprise position. "Joe managing the tire shop doesn't care about best of breed." But Azure missed numbers, Xbox likely exits first-party hardware, and growth may plateau well below prior expectations.</div>
-      </div>
-      <div class="co-row" data-tier="survive">
-        <div class="co-row-top"><span class="co-name">Traditional SaaS</span><span class="co-tier c3">Survivor</span></div>
-        <div class="pixel-bar"><div class="px filled-3"></div><div class="px filled-3"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Growth threatened even if survival is not. Seat-based pricing faces headwinds. Shift from "growth company" to "stable company" valuation is a massive haircut. Potential PE opportunity: buy at low multiples, fix cost structure, run as cash generators.</div>
-      </div>
-    </div>
-
-    <div class="tier-group" data-tier="trouble">
-      <div class="tier-heading">In Trouble</div>
-      <div class="co-row" data-tier="trouble">
-        <div class="co-row-top"><span class="co-name">OpenAI</span><span class="co-tier c5">Trouble</span></div>
-        <div class="pixel-bar"><div class="px filled-5"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">800M users who are weekly-active, not daily-active, with "very, very shallow usage." Benedict Evans' framing: a "cargo cult" — copying Meta's playbook without understanding why it worked. Initial ad product (banner ads in conversation) is wrong. Needs product-market fit in 2026 or faces commoditization.</div>
-      </div>
-      <div class="co-row" data-tier="trouble">
-        <div class="co-row-top"><span class="co-name">Intel</span><span class="co-tier c5">Trouble</span></div>
-        <div class="pixel-bar"><div class="px filled-5"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Shut down CPU lines at the wrong time — just as agentic workloads are driving CPU demand back up alongside GPU demand. This is a major strategic error with lasting consequences.</div>
-      </div>
-      <div class="co-row" data-tier="trouble">
-        <div class="co-row-top"><span class="co-name">Console Platforms</span><span class="co-tier c5">Trouble</span></div>
-        <div class="pixel-bar"><div class="px filled-5"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div><div class="px empty"></div></div>
-        <div class="co-desc">Charging for multiplayer and raising prices are stunting their own network effects. Roblox is eating their lunch by being free and open. Memory crisis is delaying PS6 (possibly to 2028–2029) and raising hardware costs across the board.</div>
-      </div>
-    </div>
+    <div class="sub-lbl">Full breakdown on dedicated page</div>
   </div>
 
   <!-- INFRASTRUCTURE -->
