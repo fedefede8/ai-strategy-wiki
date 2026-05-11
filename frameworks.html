@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Strategy — Mental Models</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@300;400;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --p0:  #f0f2f5;
+      --p1:  #e4e8ed;
+      --p2:  #d8dde5;
+      --p3:  #c8cfd9;
+      --p4:  #b8c2ce;
+      --d0:  #1a2233;
+      --d1:  #202a3e;
+      --d2:  #273347;
+      --d3:  #2e3c52;
+      --d4:  #3a4d66;
+      --d5:  #8fa8bf;
+      --ink:  #1a2233;
+      --ink2: #3a4a60;
+      --ink3: #6a7a90;
+      --rule: #b0bac8;
+      --blue:    #4a7fa5;
+      --blue-lt: #6499bd;
+      --blue-bg: rgba(74,127,165,0.1);
+      --h1: #4caf7d; --h2: #8bc34a; --h3: #f0a500; --h4: #e07040; --h5: #c94040;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: #8a9aaa;
+      font-family: 'Source Sans 3', sans-serif;
+      color: var(--ink);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .page {
+      max-width: 960px;
+      margin: 28px auto;
+      background: var(--p0);
+      box-shadow: 3px 3px 0 #6a7a8a, 6px 6px 0 #5a6a7a, 10px 10px 28px rgba(0,0,0,0.35);
+    }
+
+    /* NAVBAR */
+    .navbar {
+      background: var(--d0);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      border-bottom: 1px solid var(--d1);
+    }
+    .navbar .site-label {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--d4);
+      margin-right: 16px;
+    }
+    .nav-pill {
+      font-family: 'Source Sans 3', sans-serif;
+      font-size: 11px;
+      color: var(--d4);
+      background: var(--d1);
+      border: 1px solid var(--d2);
+      border-radius: 6px;
+      padding: 5px 14px;
+      text-decoration: none;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+    .nav-pill:hover { color: #b8c8d8; background: var(--d2); }
+    .nav-pill.active { color: #e8f0f8; background: var(--d3); border-color: var(--blue); }
+
+    /* HERO */
+    .hero { background: var(--p1); border-bottom: 4px solid var(--ink); }
+    .hero-inner { display: grid; grid-template-columns: 1fr 200px; }
+    .hero-text { padding: 32px 32px 28px; }
+    .hero-text .kicker {
+      font-family: 'Oswald', sans-serif;
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hero-text .kicker::before {
+      content: '';
+      width: 20px; height: 2px;
+      background: var(--blue);
+      display: inline-block;
+    }
+    .hero-text h1 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 60px;
+      font-weight: 700;
+      line-height: 0.92;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+    .hero-text .deck {
+      font-family: 'PT Serif', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--ink2);
+      max-width: 420px;
+      line-height: 1.6;
+      border-left: 3px solid var(--blue);
+      padding-left: 12px;
+    }
+    .hero-meta {
+      background: var(--d0);
+      padding: 20px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      justify-content: center;
+    }
+    .meta-stat .label {
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--d4);
+      margin-bottom: 2px;
+    }
+    .meta-stat .value {
+      font-family: 'Oswald', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: #c8d8e8;
+      line-height: 1;
+    }
+    .meta-stat .value.blue { color: var(--blue-lt); }
+
+    /* SECTION DIVIDER */
+    .sec-div {
+      background: var(--ink);
+      display: flex;
+      align-items: center;
+      height: 30px;
+    }
+    .sec-div .arrow {
+      background: var(--blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      width: 30px; height: 30px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .sec-div .lbl {
+      font-family: 'Oswald', sans-serif;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #8898a8;
+      padding: 0 16px;
+    }
+    .sec-div .sub-lbl {
+      margin-left: auto;
+      font-size: 10px;
+      color: var(--d4);
+      letter-spacing: 0.08em;
+      padding-right: 16px;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 22px 26px 24px;
+      border-bottom: 1px solid var(--p3);
+    }
+    h2.sh {
+      font-family: 'Oswald', sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+    p.sub {
+      font-family: 'PT Serif', serif;
+      font-style: italic;
+      font-size: 13px;
+      color: var(--ink3);
+    }
+
+    /* FRAMEWORK CARDS */
+    .fw-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .fw-card {
+      background: var(--p1);
+      border-left: 3px solid var(--blue);
+      padding: 14px 16px;
+    }
+    .fw-card h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .fw-card p { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+    /* COUNTERPOINT CARDS (reused for "strongest objections") */
+    .cp-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 16px;
+    }
+    .cp-card {
+      background: var(--p1);
+      border-top: 3px solid var(--h5);
+      padding: 14px 16px;
+    }
+    .cp-card h4 {
+      font-family: 'Oswald', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+    .cp-card p { font-size: 12px; color: var(--ink2); line-height: 1.6; }
+
+    /* BIG QUOTE */
+    .big-quote {
+      background: var(--d0);
+      border-left: 4px solid var(--blue);
+      padding: 16px 20px;
+      margin-top: 16px;
+    }
+    .big-quote p {
+      font-family: 'PT Serif', serif;
+      font-style: italic;
+      font-size: 14px;
+      color: #a8bccf;
+      line-height: 1.65;
+    }
+
+    /* FOOTER */
+    .footer {
+      background: var(--d0);
+      padding: 16px 24px;
+      font-size: 10px;
+      color: var(--d4);
+      letter-spacing: 0.06em;
+      border-top: 2px solid var(--ink2);
+    }
+
+    @media (max-width: 700px) {
+      .hero-inner, .fw-grid, .cp-grid { grid-template-columns: 1fr; }
+      .hero-text h1 { font-size: 40px; }
+      .hero-meta { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <nav class="navbar">
+    <span class="site-label">AI Strategy</span>
+    <a class="nav-pill" href="index.html">← Wiki</a>
+    <a class="nav-pill active" href="frameworks.html">Frameworks</a>
+    <a class="nav-pill" href="pyramid.html">Diagram ↗</a>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="kicker">Mental Models</div>
+        <h1>The<br>Frameworks</h1>
+        <p class="deck">Eight analytical lenses that apply consistently across companies and sectors. Understanding these is the key to following the analysis.</p>
+      </div>
+      <div class="hero-meta">
+        <div class="meta-stat">
+          <div class="label">Frameworks</div>
+          <div class="value">8</div>
+        </div>
+        <div class="meta-stat">
+          <div class="label">Last Updated</div>
+          <div class="value blue" style="font-size:15px;">May 2026</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-div">
+    <div class="arrow">&#9658;</div>
+    <div class="lbl">Core Frameworks</div>
+    <div class="sub-lbl">8 analytical lenses</div>
+  </div>
+  <div class="section">
+    <h2 class="sh">The Mental Models</h2>
+    <p class="sub">These frameworks apply consistently across companies and sectors. Understanding them is the key to following the analysis.</p>
+
+    <div class="fw-grid">
+      <div class="fw-card">
+        <h4>Aggregation Theory</h4>
+        <p>In zero-marginal-cost businesses, the entity that aggregates users captures value from suppliers. AI increases supply further, which makes aggregators stronger — not weaker.</p>
+      </div>
+      <div class="fw-card">
+        <h4>Sustaining vs. Disruptive Innovation</h4>
+        <p>AI is sustaining for incumbents — it makes them better at what they already do. True disruption requires a new business model. Companies with the right existing model benefit most.</p>
+      </div>
+      <div class="fw-card">
+        <h4>Unified Content Business Model</h4>
+        <p>Zero marginal cost + large fixed creation costs = subscription + advertising hybrid. Applies to music, video, news, and AI services alike. The inevitable endpoint for any scaled AI product.</p>
+      </div>
+      <div class="fw-card">
+        <h4>Business Model &gt; Technology Disruption</h4>
+        <p>New technology is seldom disruptive on its own. Significant disruption happens when new technologies enable new asymmetric business models. Technology alone doesn't kill incumbents.</p>
+      </div>
+      <div class="fw-card">
+        <h4>Thick vs. Thin Clients</h4>
+        <p>Historically, powerful local hardware won. AI reverses this: the best answer comes from cloud-scale models. Chat interfaces require almost no device capability. MacBook Neo at $599 is the proof point.</p>
+      </div>
+      <div class="fw-card">
+        <h4>The Decision Economy</h4>
+        <p>The "feed" was the Internet's native business model. The AI-native equivalent hasn't been invented yet. Tentative framing: capture value at the moment of decision, not attention.</p>
+      </div>
+      <div class="fw-card">
+        <h4>Opportunity Cost of Compute</h4>
+        <p>AI compute is an opportunity cost problem. Every chip used for one purpose can't be used for another. This is why the 2029 chip shortage is baked in — rational, sequential investment decisions.</p>
+      </div>
+      <div class="fw-card">
+        <h4>Individualized Network Effects</h4>
+        <p>Every successful network business makes every user's experience unique. Spotify, Facebook, TikTok appear singular but are completely individualized. AI makes this more powerful still.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-div">
+    <div class="arrow">&#9658;</div>
+    <div class="lbl">The Core Assumption</div>
+    <div class="sub-lbl">What could break everything</div>
+  </div>
+  <div class="section">
+    <h2 class="sh">The Single Assumption Never Questioned</h2>
+    <p class="sub">Every framework above rests on one axiomatic belief.</p>
+    <div class="big-quote" style="margin-top:16px;">
+      <p>AI capabilities will continue to improve on a predictable trajectory. This is treated as given. But S-curves are only identifiable in retrospect. If improvement stalls, every framework above requires revisiting — and the $700B+ in annual CapEx becomes the largest misallocation in corporate history.</p>
+    </div>
+  </div>
+
+  <div class="footer">
+    Living document · Updated as new articles publish
+  </div>
+
+</div>
+</body>
+</html>
